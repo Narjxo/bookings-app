@@ -7,62 +7,669 @@
   <title>Palettes by Narj — Book an appointment</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-    :root{--ink:#25251f;--muted:#78776f;--cream:#f8f5f0;--paper:#fffefa;--line:#e9e4dc;--olive:#788365;--olive-dark:#5c684c;--rose:#d9aaa0;--lav:#e8e4ed;--shadow:0 12px 40px #3630260c}
-    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}header{height:74px;padding:0 clamp(20px,6vw,88px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fffefa} .brand{display:flex;align-items:center;gap:12px}.brand-mark{width:37px;height:37px;border-radius:50%;background:var(--olive);color:white;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:19px}.brand-name{font-family:'Playfair Display',serif;font-size:20px;letter-spacing:.1px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.9px;text-transform:uppercase;margin-top:3px}.header-right{display:flex;align-items:center;gap:17px;color:var(--muted);font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#e8e4ed;color:#756b82;display:grid;place-items:center;font-weight:700}
-    main{max-width:1120px;margin:0 auto;padding:42px 24px 70px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--olive-dark);font-weight:700}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}.intro h1{font:600 clamp(30px,4vw,42px)/1.15 'Playfair Display',serif;margin:10px 0 7px}.intro p{margin:0;color:var(--muted)}.open-pill{display:flex;gap:8px;align-items:center;background:#eef0e9;border-radius:30px;padding:9px 13px;color:var(--olive-dark);font-size:12px}.dot{width:7px;height:7px;background:#83956c;border-radius:50%}
-    .layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);gap:22px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.booking{padding:27px}.section-title{font:600 23px 'Playfair Display',serif;margin:0 0 6px}.section-copy{font-size:12px;color:var(--muted);margin:0 0 24px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:600}.required{color:#bd8176}.control{width:100%;height:43px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fffefa;color:var(--ink);outline:none}.control:focus{border-color:var(--olive);box-shadow:0 0 0 3px #78836518}textarea.control{height:84px;padding:11px 12px;resize:vertical}.hint{font-size:11px;color:var(--muted)}.service-note{margin-top:5px}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.slot{border:1px solid var(--line);background:white;border-radius:7px;height:36px;font-size:12px;color:#55554e}.slot:hover{border-color:var(--olive);color:var(--olive-dark)}.slot.selected{background:var(--olive);border-color:var(--olive);color:white}.slot.busy{background:#f2efeb;color:#b5b0a7;text-decoration:line-through;cursor:not-allowed}.slot-placeholder{grid-column:1/-1;font-size:12px;color:var(--muted);padding:10px 0}.submit{height:47px;border:0;border-radius:8px;background:var(--ink);color:#fffefa;font-weight:600;margin-top:21px;width:100%;transition:.2s}.submit:hover{background:var(--olive-dark);transform:translateY(-1px)}.form-message{font-size:12px;margin:12px 0 0;min-height:16px}.form-message.error{color:#a3483f}.form-message.success{color:var(--olive-dark)}
-    .right-column{display:grid;gap:18px}.calendar-card{padding:22px}.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.calendar-title{font:600 20px 'Playfair Display',serif}.month-nav{display:flex;gap:7px}.icon-btn{width:30px;height:30px;border:1px solid var(--line);background:#fffefa;border-radius:7px;color:var(--ink);font-size:17px}.weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.weekdays{color:var(--muted);font-size:10px;margin-bottom:7px}.weekdays span{padding:6px 0}.day{position:relative;margin:2px auto;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--ink);font-size:12px}.day:hover{background:#f0eee8}.day.outside{color:#c6c1b8}.day.today{box-shadow:inset 0 0 0 1px var(--olive)}.day.selected{background:var(--olive);color:white}.day.has-event:after{content:'';position:absolute;bottom:2px;left:calc(50% - 2px);width:4px;height:4px;background:var(--rose);border-radius:50%}.day.selected.has-event:after{background:white}.calendar-legend{display:flex;gap:7px;align-items:center;margin-top:12px;color:var(--muted);font-size:10px}.legend-dot{width:6px;height:6px;background:var(--rose);border-radius:50%}
-    .appointments{padding:20px 22px}.appointments-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.appointments-head h2{font:600 20px 'Playfair Display',serif;margin:0}.count{background:#f0eee8;color:var(--muted);border-radius:20px;padding:4px 8px;font-size:10px}.date-caption{color:var(--muted);font-size:11px;margin:-8px 0 12px}.appointment-list{display:grid;gap:9px;max-height:250px;overflow:auto}.appointment-item{display:flex;gap:12px;align-items:flex-start;background:#faf8f4;border-radius:9px;padding:11px}.time-block{min-width:49px;font-size:12px;font-weight:700;color:var(--olive-dark);padding-top:2px}.appt-details{flex:1;min-width:0}.appt-service{font-weight:600;font-size:12px}.appt-meta{font-size:10px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.appt-note{font-size:10px;color:#77736c;margin-top:5px;font-style:italic}.delete-btn{border:0;background:transparent;color:#aaa49a;font-size:17px;padding:0 2px}.delete-btn:hover{color:#a3483f}.empty{padding:16px 10px;text-align:center;color:var(--muted);font-size:12px;background:#faf8f4;border-radius:9px}.reminder{padding:17px 19px;background:#f0eee8;border-radius:12px;display:flex;gap:12px;align-items:flex-start}.reminder-icon{font-size:19px}.reminder strong{font-size:12px;display:block;margin:1px 0 4px}.reminder p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}.reminder button{margin-top:8px;padding:0;border:0;background:none;color:var(--olive-dark);font-size:11px;font-weight:700}.footer{text-align:center;color:#9b978f;font-size:10px;margin-top:27px}
-    @media(max-width:780px){main{padding-top:30px}.layout{grid-template-columns:1fr}.right-column{grid-row:2}.intro{align-items:flex-start}.open-pill{margin-top:10px}}@media(max-width:480px){header{height:65px;padding:0 17px}.header-right .header-date{display:none}main{padding:25px 14px 45px}.booking{padding:21px 17px}.calendar-card,.appointments{padding:18px}.form-grid{gap:13px}.slots{grid-template-columns:repeat(3,1fr)}.intro h1{font-size:31px}.open-pill{font-size:10px;padding:8px}.brand-name{font-size:18px}}
+    :root {
+      --ink: #25251f;
+      --muted: #78776f;
+      --cream: #f8f5f0;
+      --paper: #fffefa;
+      --line: #e9e4dc;
+      --olive: #788365;
+      --olive-dark: #5c684c;
+      --rose: #d9aaa0;
+      --lav: #e8e4ed;
+      --shadow: 0 12px 40px #3630260c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    header {
+      height: 74px;
+      padding: 0 clamp(20px, 6vw, 88px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: #fffefa;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 37px;
+      height: 37px;
+      border-radius: 50%;
+      background: var(--olive);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+    }
+    .brand-name { font-family: 'Playfair Display', serif; font-size: 20px; letter-spacing: .1px; }
+    .brand-sub { font-size: 10px; color: var(--muted); letter-spacing: 1.9px; text-transform: uppercase; margin-top: 3px; }
+    .header-right { display: flex; align-items: center; gap: 17px; color: var(--muted); font-size: 12px; }
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e8e4ed;
+      color: #756b82;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 42px 24px 70px; }
+    .eyebrow { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--olive-dark); font-weight: 700; }
+    .intro { display: flex; justify-content: space-between; align-items: end; margin-bottom: 28px; }
+    .intro h1 { font: 600 clamp(30px, 4vw, 42px)/1.15 'Playfair Display', serif; margin: 10px 0 7px; }
+    .intro p { margin: 0; color: var(--muted); }
+    .open-pill {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: #eef0e9;
+      border-radius: 30px;
+      padding: 9px 13px;
+      color: var(--olive-dark);
+      font-size: 12px;
+    }
+    .dot { width: 7px; height: 7px; background: #83956c; border-radius: 50%; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(330px, .92fr); gap: 22px; align-items: start; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+    .booking { padding: 27px; }
+    .section-title { font: 600 23px 'Playfair Display', serif; margin: 0 0 6px; }
+    .section-copy { font-size: 12px; color: var(--muted); margin: 0 0 24px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 12px; font-weight: 600; }
+    .required { color: #bd8176; }
+    .control {
+      width: 100%;
+      height: 43px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fffefa;
+      color: var(--ink);
+      outline: none;
+    }
+    .control:focus { border-color: var(--olive); box-shadow: 0 0 0 3px #78836518; }
+    textarea.control { height: 84px; padding: 11px 12px; resize: vertical; }
+    .hint { font-size: 11px; color: var(--muted); }
+    .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .slot {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 7px;
+      height: 36px;
+      font-size: 12px;
+      color: #55554e;
+    }
+    .slot:hover { border-color: var(--olive); color: var(--olive-dark); }
+    .slot.selected { background: var(--olive); border-color: var(--olive); color: white; }
+    .slot.busy { background: #f2efeb; color: #b5b0a7; text-decoration: line-through; cursor: not-allowed; }
+    .slot-placeholder { grid-column: 1 / -1; font-size: 12px; color: var(--muted); padding: 10px 0; }
+    .submit {
+      height: 47px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fffefa;
+      font-weight: 600;
+      margin-top: 21px;
+      width: 100%;
+      transition: .2s;
+    }
+    .submit:hover { background: var(--olive-dark); transform: translateY(-1px); }
+    .form-message { font-size: 12px; margin: 12px 0 0; min-height: 16px; }
+    .form-message.error { color: #a3483f; }
+    .form-message.success { color: var(--olive-dark); }
+    .right-column { display: grid; gap: 18px; }
+    .calendar-card { padding: 22px; }
+    .calendar-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .calendar-title { font: 600 20px 'Playfair Display', serif; }
+    .month-nav { display: flex; gap: 7px; }
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--line);
+      background: #fffefa;
+      border-radius: 7px;
+      color: var(--ink);
+      font-size: 17px;
+    }
+    .weekdays, .days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+    .weekdays { color: var(--muted); font-size: 10px; margin-bottom: 7px; }
+    .weekdays span { padding: 6px 0; }
+    .day {
+      position: relative;
+      margin: 2px auto;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .day:hover { background: #f0eee8; }
+    .day.outside { color: #c6c1b8; }
+    .day.today { box-shadow: inset 0 0 0 1px var(--olive); }
+    .day.selected { background: var(--olive); color: white; }
+    .day.has-event:after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: calc(50% - 2px);
+      width: 4px;
+      height: 4px;
+      background: var(--rose);
+      border-radius: 50%;
+    }
+    .day.selected.has-event:after { background: white; }
+    .calendar-legend { display: flex; gap: 7px; align-items: center; margin-top: 12px; color: var(--muted); font-size: 10px; }
+    .legend-dot { width: 6px; height: 6px; background: var(--rose); border-radius: 50%; }
+    .appointments { padding: 20px 22px; }
+    .appointments-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .appointments-head h2 { font: 600 20px 'Playfair Display', serif; margin: 0; }
+    .count { background: #f0eee8; color: var(--muted); border-radius: 20px; padding: 4px 8px; font-size: 10px; }
+    .date-caption { color: var(--muted); font-size: 11px; margin: -8px 0 12px; }
+    .appointment-list { display: grid; gap: 9px; max-height: 250px; overflow: auto; }
+    .appointment-item { display: flex; gap: 12px; align-items: flex-start; background: #faf8f4; border-radius: 9px; padding: 11px; }
+    .time-block { min-width: 49px; font-size: 12px; font-weight: 700; color: var(--olive-dark); padding-top: 2px; }
+    .appt-details { flex: 1; min-width: 0; }
+    .appt-service { font-weight: 600; font-size: 12px; }
+    .appt-meta { font-size: 10px; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
+    .appt-note { font-size: 10px; color: #77736c; margin-top: 5px; font-style: italic; }
+    .delete-btn { border: 0; background: transparent; color: #aaa49a; font-size: 17px; padding: 0 2px; }
+    .delete-btn:hover { color: #a3483f; }
+    .empty { padding: 16px 10px; text-align: center; color: var(--muted); font-size: 12px; background: #faf8f4; border-radius: 9px; }
+    .reminder { padding: 17px 19px; background: #f0eee8; border-radius: 12px; display: flex; gap: 12px; align-items: flex-start; }
+    .reminder-icon { font-size: 19px; }
+    .reminder strong { font-size: 12px; display: block; margin: 1px 0 4px; }
+    .reminder p { font-size: 11px; color: var(--muted); margin: 0; line-height: 1.5; }
+    .reminder button { margin-top: 8px; padding: 0; border: 0; background: none; color: var(--olive-dark); font-size: 11px; font-weight: 700; }
+    .footer { text-align: center; color: #9b978f; font-size: 10px; margin-top: 27px; }
+    @media (max-width: 780px) {
+      main { padding-top: 30px; }
+      .layout { grid-template-columns: 1fr; }
+      .right-column { grid-row: 2; }
+      .intro { align-items: flex-start; }
+      .open-pill { margin-top: 10px; }
+    }
+    @media (max-width: 480px) {
+      header { height: 65px; padding: 0 17px; }
+      .header-right .header-date { display: none; }
+      main { padding: 25px 14px 45px; }
+      .booking { padding: 21px 17px; }
+      .calendar-card, .appointments { padding: 18px; }
+      .form-grid { gap: 13px; }
+      .slots { grid-template-columns: repeat(3, 1fr); }
+      .intro h1 { font-size: 31px; }
+      .open-pill { font-size: 10px; padding: 8px; }
+      .brand-name { font-size: 18px; }
+    }
   </style>
 </head>
 <body>
-  <header><div class="brand"><div class="brand-mark">N</div><div><div class="brand-name">Palettes by Narj</div><div class="brand-sub">Beauty · Artistry · You</div></div></div><div class="header-right"><span class="header-date" id="headerDate"></span><div class="avatar">N</div></div></header>
+  <header>
+    <div class="brand">
+      <div class="brand-mark">N</div>
+      <div>
+        <div class="brand-name">Palettes by Narj</div>
+        <div class="brand-sub">Beauty · Artistry · You</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="header-date" id="headerDate"></span>
+      <div class="avatar">N</div>
+    </div>
+  </header>
+
   <main>
-    <div class="intro"><div><div class="eyebrow">A little time for you</div><h1>Your next favorite appointment.</h1><p>Choose a service, find a time, and leave the rest to me.</p></div><div class="open-pill"><span class="dot"></span> Booking is open</div></div>
+    <div class="intro">
+      <div>
+        <div class="eyebrow">A little time for you</div>
+        <h1>Your next favorite appointment.</h1>
+        <p>Choose a service, find a time, and leave the rest to me.</p>
+      </div>
+      <div class="open-pill"><span class="dot"></span> Booking is open</div>
+    </div>
+
     <div class="layout">
-      <section class="card booking"><h2 class="section-title">Book an appointment</h2><p class="section-copy">A few details and you're all set.</p>
-        <form id="bookingForm"><div class="form-grid">
-          <div class="field full"><label for="service">Choose a service <span class="required">*</span></label><select class="control" id="service" required><option value="">Select a service</option><option>Signature Makeup — 60 min</option><option>Soft Glam — 45 min</option><option>Full Glam — 90 min</option><option>Bridal Consultation — 45 min</option><option>Personal Makeup Lesson — 90 min</option></select></div>
-          <div class="field"><label for="client">Your name <span class="required">*</span></label><input class="control" id="client" placeholder="Name" required maxlength="60"></div>
-          <div class="field"><label for="email">Email <span class="required">*</span></label><input class="control" id="email" type="email" placeholder="you@example.com" required maxlength="120"></div>
-          <div class="field"><label for="date">Date <span class="required">*</span></label><input class="control" id="date" type="date" required></div>
-          <div class="field"><label>Available time <span class="required">*</span></label><div id="slots" class="slots"><div class="slot-placeholder">Select a date to see available times.</div></div><input id="time" type="hidden" required></div>
-          <div class="field full"><label for="notes">Anything you'd like me to know?</label><textarea class="control" id="notes" maxlength="500" placeholder="Inspiration, preferences, or other notes…"></textarea><span class="hint">Optional · up to 500 characters</span></div>
-        </div><button class="submit" type="submit">Confirm appointment&nbsp; →</button><div id="message" class="form-message" role="status" aria-live="polite"></div></form>
+      <section class="card booking">
+        <h2 class="section-title">Book an appointment</h2>
+        <p class="section-copy">A few details and you're all set.</p>
+        <form id="bookingForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="service">Choose a service <span class="required">*</span></label>
+              <select class="control" id="service" required>
+                <option value="">Select a service</option>
+                <option>Signature Makeup — 60 min</option>
+                <option>Soft Glam — 45 min</option>
+                <option>Full Glam — 90 min</option>
+                <option>Bridal Consultation — 45 min</option>
+                <option>Personal Makeup Lesson — 90 min</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="client">Your name <span class="required">*</span></label>
+              <input class="control" id="client" placeholder="Name" required maxlength="60">
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="required">*</span></label>
+              <input class="control" id="email" type="email" placeholder="you@example.com" required maxlength="120">
+            </div>
+            <div class="field">
+              <label for="date">Date <span class="required">*</span></label>
+              <input class="control" id="date" type="date" required>
+            </div>
+            <div class="field">
+              <label>Available time <span class="required">*</span></label>
+              <div id="slots" class="slots">
+                <div class="slot-placeholder">Select a date to see available times.</div>
+              </div>
+              <input id="time" type="hidden" required>
+            </div>
+            <div class="field full">
+              <label for="notes">Anything you'd like me to know?</label>
+              <textarea class="control" id="notes" maxlength="500" placeholder="Inspiration, preferences, or other notes…"></textarea>
+              <span class="hint">Optional · up to 500 characters</span>
+            </div>
+          </div>
+          <button class="submit" type="submit">Confirm appointment  →</button>
+          <div id="message" class="form-message" role="status" aria-live="polite"></div>
+        </form>
       </section>
+
       <aside class="right-column">
-        <section class="card calendar-card"><div class="calendar-head"><div class="calendar-title" id="monthTitle"></div><div class="month-nav"><button class="icon-btn" id="prevMonth" aria-label="Previous month">‹</button><button class="icon-btn" id="nextMonth" aria-label="Next month">›</button></div></div><div class="weekdays"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div><div class="days" id="calendarDays"></div><div class="calendar-legend"><span class="legend-dot"></span> You have an appointment</div></section>
-        <section class="card appointments"><div class="appointments-head"><h2>Your calendar</h2><span class="count" id="appointmentCount">0 booked</span></div><div class="date-caption" id="dateCaption"></div><div class="appointment-list" id="appointmentList"></div></section>
-        <section class="reminder"><div class="reminder-icon">🔔</div><div><strong>Friendly reminders</strong><p id="reminderText">Your upcoming appointments will show here. Allow browser notifications for a reminder while this page is open.</p><button id="notificationBtn" type="button">Turn on notifications</button></div></section>
+        <section class="card calendar-card">
+          <div class="calendar-head">
+            <div class="calendar-title" id="monthTitle"></div>
+            <div class="month-nav">
+              <button class="icon-btn" id="prevMonth" aria-label="Previous month">‹</button>
+              <button class="icon-btn" id="nextMonth" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="weekdays">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+          </div>
+          <div class="days" id="calendarDays"></div>
+          <div class="calendar-legend"><span class="legend-dot"></span> You have an appointment</div>
+        </section>
+
+        <section class="card appointments">
+          <div class="appointments-head">
+            <h2>Your calendar</h2>
+            <span class="count" id="appointmentCount">0 booked</span>
+          </div>
+          <div class="date-caption" id="dateCaption"></div>
+          <div class="appointment-list" id="appointmentList"></div>
+        </section>
+
+        <section class="reminder">
+          <div class="reminder-icon">🔔</div>
+          <div>
+            <strong>Friendly reminders</strong>
+            <p id="reminderText">Your upcoming appointments will show here. Allow browser notifications for a reminder while this page is open.</p>
+            <button id="notificationBtn" type="button">Turn on notifications</button>
+          </div>
+        </section>
       </aside>
-    </div><div class="footer">Made with care · Palettes by Narj</div>
+    </div>
+
+    <div class="footer">Made with care · Palettes by Narj</div>
   </main>
+
   <script>
-    (()=>{
-      const KEY='palettesByNarjAppointments';
-      const slots=['9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM'];
-      const $=id=>document.getElementById(id);
-      const today=new Date();today.setHours(0,0,0,0);
-      let appointments=load(), selectedDate=iso(today), selectedDay=iso(today), viewDate=new Date(today.getFullYear(),today.getMonth(),1), selectedTime='';
-      $('headerDate').textContent=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',year:'numeric'}).format(new Date());
-      $('date').min=iso(today);$('date').value=selectedDate;
-      function iso(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-      function load(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch{return []}}
-      function save(){try{localStorage.setItem(KEY,JSON.stringify(appointments))}catch{}}
-      function prettyDate(value,opts={weekday:'long',month:'long',day:'numeric',year:'numeric'}){return new Intl.DateTimeFormat(undefined,opts).format(new Date(value+'T12:00:00'))}
-      function renderSlots(){const date=$('date').value;selectedTime='';$('time').value='';const box=$('slots');box.innerHTML='';if(!date){box.innerHTML='<div class="slot-placeholder">Select a date to see available times.</div>';return}const busy=appointments.filter(a=>a.date===date).map(a=>a.time);const available=slots.filter(t=>{if(date!==iso(today))return true;const [clock,ampm]=t.split(' '),[hh,mm]=clock.split(':').map(Number);let h=hh%12+(ampm==='PM'?12:0);const check=new Date();check.setHours(h,mm,0,0);return check>new Date()});if(!available.length){box.innerHTML='<div class="slot-placeholder">No more times available today. Please choose another date.</div>';return}available.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.className='slot'+(busy.includes(t)?' busy':'');b.disabled=busy.includes(t);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{document.querySelectorAll('.slot.selected').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});b.classList.add('selected');b.setAttribute('aria-pressed','true');selectedTime=t;$('time').value=t});box.appendChild(b)})}
-      function renderCalendar(){const y=viewDate.getFullYear(),m=viewDate.getMonth();$('monthTitle').textContent=new Intl.DateTimeFormat(undefined,{month:'long',year:'numeric'}).format(viewDate);const first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),days=$('calendarDays');days.innerHTML='';for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const key=iso(d),b=document.createElement('button');b.type='button';b.className='day'+(d.getMonth()!==m?' outside':'')+(key===iso(today)?' today':'')+(key===selectedDay?' selected':'')+(appointments.some(a=>a.date===key)?' has-event':'');b.textContent=d.getDate();b.setAttribute('aria-label',prettyDate(key));b.addEventListener('click',()=>{selectedDay=key;viewDate=new Date(d.getFullYear(),d.getMonth(),1);$('date').value=key<iso(today)?iso(today):key;renderSlots();renderCalendar();renderAppointments()});days.appendChild(b)}}
-      function renderAppointments(){const list=$('appointmentList'),items=appointments.filter(a=>a.date===selectedDay).sort((a,b)=>slots.indexOf(a.time)-slots.indexOf(b.time));$('dateCaption').textContent=prettyDate(selectedDay);$('appointmentCount').textContent=appointments.length+' booked';list.innerHTML='';if(!items.length){list.innerHTML='<div class="empty">Nothing planned for this day yet.<br>Book a little time for yourself ✨</div>';return}items.forEach(a=>{const item=document.createElement('article');item.className='appointment-item';const time=document.createElement('div');time.className='time-block';time.textContent=a.time;const details=document.createElement('div');details.className='appt-details';const service=document.createElement('div');service.className='appt-service';service.textContent=a.service;const meta=document.createElement('div');meta.className='appt-meta';meta.textContent=a.client+' · '+a.email;details.append(service,meta);if(a.notes){const note=document.createElement('div');note.className='appt-note';note.textContent='“'+a.notes+'”';details.appendChild(note)}const del=document.createElement('button');del.className='delete-btn';del.type='button';del.title='Cancel appointment';del.setAttribute('aria-label','Cancel appointment');del.textContent='×';del.addEventListener('click',()=>{if(confirm('Cancel this appointment?')){appointments=appointments.filter(x=>x.id!==a.id);save();renderAll()}});item.append(time,details,del);list.appendChild(item)})}
-      function renderReminder(){const upcoming=appointments.filter(a=>new Date(a.date+'T'+to24(a.time)+':00')>=new Date()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];$('reminderText').textContent=upcoming?'Next up: '+upcoming.service+' on '+prettyDate(upcoming.date,{weekday:'short',month:'short',day:'numeric'})+' at '+upcoming.time+'. This appointment is saved in your calendar.':'Your upcoming appointments will show here. Allow browser notifications for a reminder while this page is open.';const btn=$('notificationBtn');btn.style.display='Notification'in window?'inline-block':'none';if('Notification'in window&&Notification.permission==='granted')btn.textContent='Notifications are on';else btn.textContent='Turn on notifications'}
-      function to24(t){const [clock,ampm]=t.split(' '),[hh,mm]=clock.split(':');return String((Number(hh)%12)+(ampm==='PM'?12:0)).padStart(2,'0')+':'+mm}
-      function renderAll(){renderCalendar();renderAppointments();renderReminder()}
-      $('date').addEventListener('change',()=>{selectedDate=$('date').value;selectedDay=selectedDate;viewDate=new Date(selectedDay+'T12:00:00');viewDate.setDate(1);renderSlots();renderAll()});$('prevMonth').addEventListener('click',()=>{viewDate.setMonth(viewDate.getMonth()-1);renderCalendar()});$('nextMonth').addEventListener('click',()=>{viewDate.setMonth(viewDate.getMonth()+1);renderCalendar()});
-      $('bookingForm').addEventListener('submit',e=>{e.preventDefault();const msg=$('message');msg.className='form-message';msg.textContent='';if(!$('time').value){msg.classList.add('error');msg.textContent='Please choose an available time.';return}const date=$('date').value,time=$('time').value;if(appointments.some(a=>a.date===date&&a.time===time)){msg.classList.add('error');msg.textContent='That time was just booked. Please choose another.';renderSlots();return}const appointment={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),service:$('service').value,client:$('client').value.trim(),email:$('email').value.trim(),date,time,notes:$('notes').value.trim()};appointments.push(appointment);save();selectedDate=date;selectedDay=date;viewDate=new Date(date+'T12:00:00');viewDate.setDate(1);renderAll();renderSlots();msg.classList.add('success');msg.textContent='You’re booked! Your appointment has been added to your calendar.';$('bookingForm').reset();$('date').value=date;renderSlots();if('Notification'in window&&Notification.permission==='granted')new Notification('Appointment booked',{body:appointment.service+' · '+prettyDate(date)+' at '+time});});
-      $('notificationBtn').addEventListener('click',async()=>{if(!('Notification'in window))return;try{const p=await Notification.requestPermission();renderReminder();if(p==='granted')new Notification('Reminders are on',{body:'We’ll remind you about upcoming appointments while this page is open.'})}catch{}});
-      // Remind shortly before each appointment while this page remains open.
-      function scheduleReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;appointments.forEach(a=>{const when=new Date(a.date+'T'+to24(a.time)+':00').getTime()-30*60*1000,key='palettesReminder:'+a.id;if(when>Date.now()&&when-Date.now()<2147480000&&!sessionStorage.getItem(key)){setTimeout(()=>{if(Notification.permission==='granted'){new Notification('Appointment reminder',{body:a.service+' is coming up at '+a.time+' today.'});sessionStorage.setItem(key,'1')}},when-Date.now())}})}
-      renderSlots();renderAll();$('notificationBtn').addEventListener('click',()=>setTimeout(scheduleReminders,300));scheduleReminders();
+    (() => {
+      const KEY = 'palettesByNarjAppointments';
+      const slots = ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM'];
+      const $ = id => document.getElementById(id);
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      let appointments = load();
+      let selectedDate = iso(today);
+      let selectedDay = iso(today);
+      let viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
+      let selectedTime = '';
+
+      $('headerDate').textContent = new Intl.DateTimeFormat(undefined, {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      }).format(new Date());
+
+      $('date').min = iso(today);
+      $('date').value = selectedDate;
+
+      function iso(d) {
+        return [
+          d.getFullYear(),
+          String(d.getMonth() + 1).padStart(2, '0'),
+          String(d.getDate()).padStart(2, '0')
+        ].join('-');
+      }
+
+      function load() {
+        try {
+          const a = JSON.parse(localStorage.getItem(KEY) || '[]');
+          return Array.isArray(a) ? a : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(appointments));
+        } catch {}
+      }
+
+      function prettyDate(value, opts = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) {
+        return new Intl.DateTimeFormat(undefined, opts).format(new Date(value + 'T12:00:00'));
+      }
+
+      function to24(t) {
+        const [clock, ampm] = t.split(' ');
+        const [hh, mm] = clock.split(':');
+        return String((Number(hh) % 12) + (ampm === 'PM' ? 12 : 0)).padStart(2, '0') + ':' + mm;
+      }
+
+      function renderSlots() {
+        const date = $('date').value;
+        selectedTime = '';
+        $('time').value = '';
+        const box = $('slots');
+        box.innerHTML = '';
+
+        if (!date) {
+          box.innerHTML = '<div class="slot-placeholder">Select a date to see available times.</div>';
+          return;
+        }
+
+        const busy = appointments.filter(a => a.date === date).map(a => a.time);
+        const available = slots.filter(t => {
+          if (date !== iso(today)) return true;
+          const [clock, ampm] = t.split(' ');
+          const [hh, mm] = clock.split(':').map(Number);
+          const h = hh % 12 + (ampm === 'PM' ? 12 : 0);
+          const check = new Date();
+          check.setHours(h, mm, 0, 0);
+          return check > new Date();
+        });
+
+        if (!available.length) {
+          box.innerHTML = '<div class="slot-placeholder">No more times available today. Please choose another date.</div>';
+          return;
+        }
+
+        available.forEach(t => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = t;
+          b.className = 'slot' + (busy.includes(t) ? ' busy' : '');
+          b.disabled = busy.includes(t);
+          b.setAttribute('aria-pressed', 'false');
+          b.addEventListener('click', () => {
+            document.querySelectorAll('.slot.selected').forEach(x => {
+              x.classList.remove('selected');
+              x.setAttribute('aria-pressed', 'false');
+            });
+            b.classList.add('selected');
+            b.setAttribute('aria-pressed', 'true');
+            selectedTime = t;
+            $('time').value = t;
+          });
+          box.appendChild(b);
+        });
+      }
+
+      function renderCalendar() {
+        const y = viewDate.getFullYear();
+        const m = viewDate.getMonth();
+        $('monthTitle').textContent = new Intl.DateTimeFormat(undefined, {
+          month: 'long',
+          year: 'numeric'
+        }).format(viewDate);
+
+        const first = new Date(y, m, 1);
+        const start = new Date(y, m, 1 - first.getDay());
+        const days = $('calendarDays');
+        days.innerHTML = '';
+
+        for (let i = 0; i < 42; i++) {
+          const d = new Date(start);
+          d.setDate(start.getDate() + i);
+          const key = iso(d);
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'day' +
+            (d.getMonth() !== m ? ' outside' : '') +
+            (key === iso(today) ? ' today' : '') +
+            (key === selectedDay ? ' selected' : '') +
+            (appointments.some(a => a.date === key) ? ' has-event' : '');
+          b.textContent = d.getDate();
+          b.setAttribute('aria-label', prettyDate(key));
+          b.addEventListener('click', () => {
+            selectedDay = key;
+            viewDate = new Date(d.getFullYear(), d.getMonth(), 1);
+            $('date').value = key < iso(today) ? iso(today) : key;
+            renderSlots();
+            renderCalendar();
+            renderAppointments();
+          });
+          days.appendChild(b);
+        }
+      }
+
+      function renderAppointments() {
+        const list = $('appointmentList');
+        const items = appointments
+          .filter(a => a.date === selectedDay)
+          .sort((a, b) => slots.indexOf(a.time) - slots.indexOf(b.time));
+
+        $('dateCaption').textContent = prettyDate(selectedDay);
+        $('appointmentCount').textContent = appointments.length + ' booked';
+        list.innerHTML = '';
+
+        if (!items.length) {
+          list.innerHTML = '<div class="empty">Nothing planned for this day yet.<br>Book a little time for yourself ✨</div>';
+          return;
+        }
+
+        items.forEach(a => {
+          const item = document.createElement('article');
+          item.className = 'appointment-item';
+
+          const time = document.createElement('div');
+          time.className = 'time-block';
+          time.textContent = a.time;
+
+          const details = document.createElement('div');
+          details.className = 'appt-details';
+
+          const service = document.createElement('div');
+          service.className = 'appt-service';
+          service.textContent = a.service;
+
+          const meta = document.createElement('div');
+          meta.className = 'appt-meta';
+          meta.textContent = a.client + ' · ' + a.email;
+
+          details.append(service, meta);
+
+          if (a.notes) {
+            const note = document.createElement('div');
+            note.className = 'appt-note';
+            note.textContent = '“' + a.notes + '”';
+            details.appendChild(note);
+          }
+
+          const del = document.createElement('button');
+          del.className = 'delete-btn';
+          del.type = 'button';
+          del.title = 'Cancel appointment';
+          del.setAttribute('aria-label', 'Cancel appointment');
+          del.textContent = '×';
+          del.addEventListener('click', () => {
+            if (confirm('Cancel this appointment?')) {
+              appointments = appointments.filter(x => x.id !== a.id);
+              save();
+              renderAll();
+              renderSlots();
+            }
+          });
+
+          item.append(time, details, del);
+          list.appendChild(item);
+        });
+      }
+
+      function renderReminder() {
+        const upcoming = appointments
+          .filter(a => new Date(a.date + 'T' + to24(a.time) + ':00') >= new Date())
+          .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
+
+        $('reminderText').textContent = upcoming
+          ? 'Next up: ' + upcoming.service + ' on ' + prettyDate(upcoming.date, { weekday: 'short', month: 'short', day: 'numeric' }) + ' at ' + upcoming.time + '. This appointment is saved in your calendar.'
+          : 'Your upcoming appointments will show here. Allow browser notifications for a reminder while this page is open.';
+
+        const btn = $('notificationBtn');
+        btn.style.display = 'Notification' in window ? 'inline-block' : 'none';
+        if ('Notification' in window && Notification.permission === 'granted') {
+          btn.textContent = 'Notifications are on';
+        } else {
+          btn.textContent = 'Turn on notifications';
+        }
+      }
+
+      function renderAll() {
+        renderCalendar();
+        renderAppointments();
+        renderReminder();
+      }
+
+      $('date').addEventListener('change', () => {
+        selectedDate = $('date').value;
+        selectedDay = selectedDate;
+        viewDate = new Date(selectedDay + 'T12:00:00');
+        viewDate.setDate(1);
+        renderSlots();
+        renderAll();
+      });
+
+      $('prevMonth').addEventListener('click', () => {
+        viewDate.setMonth(viewDate.getMonth() - 1);
+        renderCalendar();
+      });
+
+      $('nextMonth').addEventListener('click', () => {
+        viewDate.setMonth(viewDate.getMonth() + 1);
+        renderCalendar();
+      });
+
+      $('bookingForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const msg = $('message');
+        msg.className = 'form-message';
+        msg.textContent = '';
+
+        if (!$('time').value) {
+          msg.classList.add('error');
+          msg.textContent = 'Please choose an available time.';
+          return;
+        }
+
+        const date = $('date').value;
+        const time = $('time').value;
+
+        if (appointments.some(a => a.date === date && a.time === time)) {
+          msg.classList.add('error');
+          msg.textContent = 'That time was just booked. Please choose another.';
+          renderSlots();
+          return;
+        }
+
+        const appointment = {
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+          service: $('service').value,
+          client: $('client').value.trim(),
+          email: $('email').value.trim(),
+          date,
+          time,
+          notes: $('notes').value.trim()
+        };
+
+        appointments.push(appointment);
+        save();
+        selectedDate = date;
+        selectedDay = date;
+        viewDate = new Date(date + 'T12:00:00');
+        viewDate.setDate(1);
+
+        renderAll();
+        renderSlots();
+        scheduleReminders();
+
+        msg.classList.add('success');
+        msg.textContent = 'You’re booked! Your appointment has been added to your calendar.';
+
+        $('bookingForm').reset();
+        $('date').value = date;
+        renderSlots();
+
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification('Appointment booked', {
+            body: appointment.service + ' · ' + prettyDate(date) + ' at ' + time
+          });
+        }
+      });
+
+      $('notificationBtn').addEventListener('click', async () => {
+        if (!('Notification' in window)) return;
+        try {
+          const p = await Notification.requestPermission();
+          renderReminder();
+          scheduleReminders();
+          if (p === 'granted') {
+            new Notification('Reminders are on', {
+              body: 'We’ll remind you about upcoming appointments while this page is open.'
+            });
+          }
+        } catch {}
+      });
+
+      function scheduleReminders() {
+        if (!('Notification' in window) || Notification.permission !== 'granted') return;
+        appointments.forEach(a => {
+          const when = new Date(a.date + 'T' + to24(a.time) + ':00').getTime() - 30 * 60 * 1000;
+          const key = 'palettesReminder:' + a.id;
+          if (when > Date.now() && when - Date.now() < 2147480000 && !sessionStorage.getItem(key)) {
+            setTimeout(() => {
+              if (Notification.permission === 'granted') {
+                new Notification('Appointment reminder', {
+                  body: a.service + ' is coming up at ' + a.time + ' today.'
+                });
+                sessionStorage.setItem(key, '1');
+              }
+            }, when - Date.now());
+          }
+        });
+      }
+
+      renderSlots();
+      renderAll();
+      scheduleReminders();
     })();
   </script>
 </body>
