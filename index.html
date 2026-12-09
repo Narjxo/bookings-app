@@ -3,165 +3,393 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8f5f0">
-  <title>Palettes by Narj — Book an appointment</title>
+  <meta name="theme-color" content="#faf7f2">
+  <title>Palettes by Narj — Private Appointment Atelier</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
     :root {
-      --ink: #25251f;
-      --muted: #78776f;
-      --cream: #f8f5f0;
-      --paper: #fffefa;
-      --line: #e9e4dc;
-      --olive: #788365;
-      --olive-dark: #5c684c;
-      --rose: #d9aaa0;
-      --lav: #e8e4ed;
-      --shadow: 0 12px 40px #3630260c;
+      --ink: #1d1b18;
+      --muted: #767067;
+      --cream: #faf7f2;
+      --paper: #fffdfb;
+      --warm-tint: #f4efe6;
+      --line: #e7e0d5;
+      --line-soft: #efeae1;
+      --olive: #6f7a5d;
+      --olive-dark: #525c43;
+      --gold: #b49263;
+      --rose: #cfa096;
+      --shadow: 0 18px 48px rgba(29, 27, 24, 0.05);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      background: var(--cream);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(207, 160, 150, 0.11), transparent 42%),
+        radial-gradient(circle at 92% 8%, rgba(180, 146, 99, 0.10), transparent 45%),
+        var(--cream);
       color: var(--ink);
       font-family: 'DM Sans', sans-serif;
       font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
+
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
+
     header {
-      height: 74px;
-      padding: 0 clamp(20px, 6vw, 88px);
+      height: 78px;
+      padding: 0 clamp(20px, 6vw, 92px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--line);
-      background: #fffefa;
+      background: rgba(255, 253, 251, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand { display: flex; align-items: center; gap: 13px; }
+
     .brand-mark {
-      width: 37px;
-      height: 37px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: var(--olive);
-      color: white;
+      background: var(--ink);
+      color: #fffdfb;
+      border: 1px solid rgba(180, 146, 99, 0.55);
       display: grid;
       place-items: center;
       font-family: 'Playfair Display', serif;
+      font-style: italic;
       font-size: 19px;
     }
-    .brand-name { font-family: 'Playfair Display', serif; font-size: 20px; letter-spacing: .1px; }
-    .brand-sub { font-size: 10px; color: var(--muted); letter-spacing: 1.9px; text-transform: uppercase; margin-top: 3px; }
-    .header-right { display: flex; align-items: center; gap: 17px; color: var(--muted); font-size: 12px; }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 9.5px;
+      color: var(--muted);
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .studio-tag {
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      font-size: 10px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
     .avatar {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: #e8e4ed;
-      color: #756b82;
+      background: var(--warm-tint);
+      border: 1px solid var(--line);
+      color: var(--ink);
       display: grid;
       place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15px;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 46px 24px 76px;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
       font-weight: 700;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 42px 24px 70px; }
-    .eyebrow { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--olive-dark); font-weight: 700; }
-    .intro { display: flex; justify-content: space-between; align-items: end; margin-bottom: 28px; }
-    .intro h1 { font: 600 clamp(30px, 4vw, 42px)/1.15 'Playfair Display', serif; margin: 10px 0 7px; }
-    .intro p { margin: 0; color: var(--muted); }
+
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 34px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .intro h1 {
+      font: 500 clamp(32px, 4.2vw, 46px)/1.12 'Playfair Display', serif;
+      letter-spacing: -0.3px;
+      margin: 10px 0 8px;
+    }
+
+    .intro h1 em {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
     .open-pill {
       display: flex;
       gap: 8px;
       align-items: center;
-      background: #eef0e9;
+      background: var(--paper);
+      border: 1px solid var(--line);
       border-radius: 30px;
-      padding: 9px 13px;
-      color: var(--olive-dark);
-      font-size: 12px;
+      padding: 9px 15px;
+      color: var(--ink);
+      font-size: 11.5px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
     }
-    .dot { width: 7px; height: 7px; background: #83956c; border-radius: 50%; }
-    .layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(330px, .92fr); gap: 22px; align-items: start; }
-    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
-    .booking { padding: 27px; }
-    .section-title { font: 600 23px 'Playfair Display', serif; margin: 0 0 6px; }
-    .section-copy { font-size: 12px; color: var(--muted); margin: 0 0 24px; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--olive);
+      border-radius: 50%;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(335px, 0.92fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .booking { padding: 30px; }
+
+    .section-title {
+      font: 500 24px/1.25 'Playfair Display', serif;
+      margin: 0 0 6px;
+    }
+
+    .section-copy {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0 0 26px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
     .field { display: flex; flex-direction: column; gap: 7px; }
     .field.full { grid-column: 1 / -1; }
-    label { font-size: 12px; font-weight: 600; }
-    .required { color: #bd8176; }
+
+    label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: var(--ink);
+    }
+
+    .required { color: var(--gold); }
+
     .control {
       width: 100%;
-      height: 43px;
-      padding: 0 12px;
+      height: 44px;
+      padding: 0 13px;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fffefa;
+      border-radius: 10px;
+      background: #fffdfb;
       color: var(--ink);
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .control:focus { border-color: var(--olive); box-shadow: 0 0 0 3px #78836518; }
-    textarea.control { height: 84px; padding: 11px 12px; resize: vertical; }
-    .hint { font-size: 11px; color: var(--muted); }
-    .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+    .control:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(180, 146, 99, 0.15);
+    }
+
+    textarea.control {
+      height: 86px;
+      padding: 11px 13px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
     .slot {
       border: 1px solid var(--line);
-      background: white;
-      border-radius: 7px;
-      height: 36px;
+      background: #fffdfb;
+      border-radius: 9px;
+      height: 37px;
       font-size: 12px;
-      color: #55554e;
+      color: var(--ink);
+      transition: all 0.18s ease;
     }
-    .slot:hover { border-color: var(--olive); color: var(--olive-dark); }
-    .slot.selected { background: var(--olive); border-color: var(--olive); color: white; }
-    .slot.busy { background: #f2efeb; color: #b5b0a7; text-decoration: line-through; cursor: not-allowed; }
-    .slot-placeholder { grid-column: 1 / -1; font-size: 12px; color: var(--muted); padding: 10px 0; }
-    .submit {
-      height: 47px;
-      border: 0;
-      border-radius: 8px;
+
+    .slot:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--warm-tint);
+    }
+
+    .slot.selected {
       background: var(--ink);
-      color: #fffefa;
-      font-weight: 600;
-      margin-top: 21px;
-      width: 100%;
-      transition: .2s;
+      border-color: var(--ink);
+      color: #fffdfb;
     }
-    .submit:hover { background: var(--olive-dark); transform: translateY(-1px); }
-    .form-message { font-size: 12px; margin: 12px 0 0; min-height: 16px; }
-    .form-message.error { color: #a3483f; }
+
+    .slot.busy {
+      background: #f3efe8;
+      color: #b8b1a6;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .slot-placeholder {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 10px 0;
+    }
+
+    .submit {
+      height: 49px;
+      border: 1px solid var(--ink);
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fffdfb;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-top: 24px;
+      width: 100%;
+      transition: all 0.2s ease;
+    }
+
+    .submit:hover {
+      background: var(--olive-dark);
+      border-color: var(--olive-dark);
+      transform: translateY(-1px);
+    }
+
+    .form-message {
+      font-size: 12px;
+      margin: 13px 0 0;
+      min-height: 16px;
+    }
+
+    .form-message.error { color: #9f3f36; }
     .form-message.success { color: var(--olive-dark); }
-    .right-column { display: grid; gap: 18px; }
-    .calendar-card { padding: 22px; }
-    .calendar-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .calendar-title { font: 600 20px 'Playfair Display', serif; }
+
+    .right-column { display: grid; gap: 20px; }
+    .calendar-card { padding: 24px; }
+
+    .calendar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .calendar-title {
+      font: 500 20px 'Playfair Display', serif;
+    }
+
     .month-nav { display: flex; gap: 7px; }
+
     .icon-btn {
-      width: 30px;
-      height: 30px;
+      width: 31px;
+      height: 31px;
       border: 1px solid var(--line);
-      background: #fffefa;
-      border-radius: 7px;
+      background: #fffdfb;
+      border-radius: 8px;
       color: var(--ink);
       font-size: 17px;
+      transition: border-color 0.2s, background 0.2s;
     }
-    .weekdays, .days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
-    .weekdays { color: var(--muted); font-size: 10px; margin-bottom: 7px; }
+
+    .icon-btn:hover {
+      border-color: var(--gold);
+      background: var(--warm-tint);
+    }
+
+    .weekdays, .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+    }
+
+    .weekdays {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
     .weekdays span { padding: 6px 0; }
+
     .day {
       position: relative;
       margin: 2px auto;
-      width: 32px;
-      height: 32px;
+      width: 33px;
+      height: 33px;
       border: 0;
       border-radius: 50%;
       background: transparent;
       color: var(--ink);
       font-size: 12px;
+      transition: background 0.15s;
     }
-    .day:hover { background: #f0eee8; }
-    .day.outside { color: #c6c1b8; }
-    .day.today { box-shadow: inset 0 0 0 1px var(--olive); }
-    .day.selected { background: var(--olive); color: white; }
+
+    .day:hover { background: var(--warm-tint); }
+    .day.outside { color: #c7c0b5; }
+    .day.today { box-shadow: inset 0 0 0 1px var(--gold); }
+
+    .day.selected {
+      background: var(--ink);
+      color: #fffdfb;
+    }
+
     .day.has-event:after {
       content: '';
       position: absolute;
@@ -172,47 +400,211 @@
       background: var(--rose);
       border-radius: 50%;
     }
-    .day.selected.has-event:after { background: white; }
-    .calendar-legend { display: flex; gap: 7px; align-items: center; margin-top: 12px; color: var(--muted); font-size: 10px; }
-    .legend-dot { width: 6px; height: 6px; background: var(--rose); border-radius: 50%; }
-    .appointments { padding: 20px 22px; }
-    .appointments-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .appointments-head h2 { font: 600 20px 'Playfair Display', serif; margin: 0; }
-    .count { background: #f0eee8; color: var(--muted); border-radius: 20px; padding: 4px 8px; font-size: 10px; }
-    .date-caption { color: var(--muted); font-size: 11px; margin: -8px 0 12px; }
-    .appointment-list { display: grid; gap: 9px; max-height: 250px; overflow: auto; }
-    .appointment-item { display: flex; gap: 12px; align-items: flex-start; background: #faf8f4; border-radius: 9px; padding: 11px; }
-    .time-block { min-width: 49px; font-size: 12px; font-weight: 700; color: var(--olive-dark); padding-top: 2px; }
+
+    .day.selected.has-event:after { background: var(--gold); }
+
+    .calendar-legend {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+      color: var(--muted);
+      font-size: 10.5px;
+    }
+
+    .legend-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--rose);
+      border-radius: 50%;
+    }
+
+    .appointments { padding: 22px 24px; }
+
+    .appointments-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .appointments-head h2 {
+      font: 500 20px 'Playfair Display', serif;
+      margin: 0;
+    }
+
+    .count {
+      background: var(--warm-tint);
+      border: 1px solid var(--line-soft);
+      color: var(--muted);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .date-caption {
+      color: var(--muted);
+      font-size: 11.5px;
+      margin: 0 0 14px;
+    }
+
+    .appointment-list {
+      display: grid;
+      gap: 10px;
+      max-height: 270px;
+      overflow: auto;
+    }
+
+    .appointment-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--cream);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 12px 13px;
+    }
+
+    .time-block {
+      min-width: 58px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      padding-top: 2px;
+    }
+
     .appt-details { flex: 1; min-width: 0; }
-    .appt-service { font-weight: 600; font-size: 12px; }
-    .appt-meta { font-size: 10px; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
-    .appt-note { font-size: 10px; color: #77736c; margin-top: 5px; font-style: italic; }
-    .delete-btn { border: 0; background: transparent; color: #aaa49a; font-size: 17px; padding: 0 2px; }
-    .delete-btn:hover { color: #a3483f; }
-    .empty { padding: 16px 10px; text-align: center; color: var(--muted); font-size: 12px; background: #faf8f4; border-radius: 9px; }
-    .reminder { padding: 17px 19px; background: #f0eee8; border-radius: 12px; display: flex; gap: 12px; align-items: flex-start; }
-    .reminder-icon { font-size: 19px; }
-    .reminder strong { font-size: 12px; display: block; margin: 1px 0 4px; }
-    .reminder p { font-size: 11px; color: var(--muted); margin: 0; line-height: 1.5; }
-    .reminder button { margin-top: 8px; padding: 0; border: 0; background: none; color: var(--olive-dark); font-size: 11px; font-weight: 700; }
-    .footer { text-align: center; color: #9b978f; font-size: 10px; margin-top: 27px; }
-    @media (max-width: 780px) {
-      main { padding-top: 30px; }
+    .appt-service { font-weight: 600; font-size: 12.5px; color: var(--ink); }
+
+    .appt-meta {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    .appt-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    .appt-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ics-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      transition: all 0.15s ease;
+    }
+
+    .ics-btn:hover {
+      border-color: var(--gold);
+      background: var(--warm-tint);
+    }
+
+    .delete-btn {
+      border: 0;
+      background: transparent;
+      color: #a79f93;
+      font-size: 18px;
+      line-height: 1;
+      padding: 0 2px;
+      transition: color 0.15s ease;
+    }
+
+    .delete-btn:hover { color: #9f3f36; }
+
+    .empty {
+      padding: 18px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      background: var(--cream);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+    }
+
+    .reminder {
+      padding: 18px 20px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      box-shadow: var(--shadow);
+    }
+
+    .reminder-icon { font-size: 18px; line-height: 1.2; }
+
+    .reminder strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 600;
+      display: block;
+      margin: 0 0 4px;
+    }
+
+    .reminder p {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .reminder button {
+      margin-top: 9px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 1px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 10.5px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-top: 38px;
+    }
+
+    @media (max-width: 820px) {
+      main { padding-top: 32px; }
       .layout { grid-template-columns: 1fr; }
       .right-column { grid-row: 2; }
-      .intro { align-items: flex-start; }
-      .open-pill { margin-top: 10px; }
+      .intro { flex-direction: column; align-items: flex-start; }
+      .studio-tag { display: none; }
     }
+
     @media (max-width: 480px) {
-      header { height: 65px; padding: 0 17px; }
+      header { height: 66px; padding: 0 17px; }
       .header-right .header-date { display: none; }
-      main { padding: 25px 14px 45px; }
-      .booking { padding: 21px 17px; }
-      .calendar-card, .appointments { padding: 18px; }
-      .form-grid { gap: 13px; }
+      main { padding: 26px 14px 48px; }
+      .booking { padding: 22px 18px; }
+      .calendar-card, .appointments { padding: 19px; }
+      .form-grid { gap: 14px; }
       .slots { grid-template-columns: repeat(3, 1fr); }
-      .intro h1 { font-size: 31px; }
-      .open-pill { font-size: 10px; padding: 8px; }
+      .intro h1 { font-size: 32px; }
       .brand-name { font-size: 18px; }
     }
   </style>
@@ -227,6 +619,7 @@
       </div>
     </div>
     <div class="header-right">
+      <span class="studio-tag">Private Studio</span>
       <span class="header-date" id="headerDate"></span>
       <div class="avatar">N</div>
     </div>
@@ -235,33 +628,33 @@
   <main>
     <div class="intro">
       <div>
-        <div class="eyebrow">A little time for you</div>
-        <h1>Your next favorite appointment.</h1>
-        <p>Choose a service, find a time, and leave the rest to me.</p>
+        <div class="eyebrow">By Appointment</div>
+        <h1>Your next <em>signature</em> look.</h1>
+        <p>Select your session, reserve a time, and keep every detail effortlessly organised.</p>
       </div>
-      <div class="open-pill"><span class="dot"></span> Booking is open</div>
+      <div class="open-pill"><span class="dot"></span> Reservations Open</div>
     </div>
 
     <div class="layout">
       <section class="card booking">
-        <h2 class="section-title">Book an appointment</h2>
-        <p class="section-copy">A few details and you're all set.</p>
+        <h2 class="section-title">Reserve an appointment</h2>
+        <p class="section-copy">Curated artistry tailored to your occasion.</p>
         <form id="bookingForm">
           <div class="form-grid">
             <div class="field full">
-              <label for="service">Choose a service <span class="required">*</span></label>
+              <label for="service">Service <span class="required">*</span></label>
               <select class="control" id="service" required>
                 <option value="">Select a service</option>
-                <option>Signature Makeup — 60 min</option>
-                <option>Soft Glam — 45 min</option>
-                <option>Full Glam — 90 min</option>
-                <option>Bridal Consultation — 45 min</option>
-                <option>Personal Makeup Lesson — 90 min</option>
+                <option value="Soft Glam — 45 min">Soft Glam — 45 min</option>
+                <option value="Signature Makeup — 60 min">Signature Makeup — 60 min</option>
+                <option value="Bridal Consultation — 75 min">Bridal Consultation — 75 min</option>
+                <option value="Full Glam — 90 min">Full Glam — 90 min</option>
+                <option value="Master Class 1-on-1 — 180 min">Master Class 1-on-1 — 180 min</option>
               </select>
             </div>
             <div class="field">
               <label for="client">Your name <span class="required">*</span></label>
-              <input class="control" id="client" placeholder="Name" required maxlength="60">
+              <input class="control" id="client" placeholder="Full name" required maxlength="60">
             </div>
             <div class="field">
               <label for="email">Email <span class="required">*</span></label>
@@ -276,15 +669,16 @@
               <div id="slots" class="slots">
                 <div class="slot-placeholder">Select a date to see available times.</div>
               </div>
+              <div id="slotHint" class="hint"></div>
               <input id="time" type="hidden" required>
             </div>
             <div class="field full">
-              <label for="notes">Anything you'd like me to know?</label>
-              <textarea class="control" id="notes" maxlength="500" placeholder="Inspiration, preferences, or other notes…"></textarea>
+              <label for="notes">Session notes & inspiration</label>
+              <textarea class="control" id="notes" maxlength="500" placeholder="Skin preferences, event details, or look inspiration…"></textarea>
               <span class="hint">Optional · up to 500 characters</span>
             </div>
           </div>
-          <button class="submit" type="submit">Confirm appointment  →</button>
+          <button class="submit" type="submit">Confirm Reservation  →</button>
           <div id="message" class="form-message" role="status" aria-live="polite"></div>
         </form>
       </section>
@@ -302,7 +696,7 @@
             <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
           </div>
           <div class="days" id="calendarDays"></div>
-          <div class="calendar-legend"><span class="legend-dot"></span> You have an appointment</div>
+          <div class="calendar-legend"><span class="legend-dot"></span> Reserved date</div>
         </section>
 
         <section class="card appointments">
@@ -315,23 +709,30 @@
         </section>
 
         <section class="reminder">
-          <div class="reminder-icon">🔔</div>
+          <div class="reminder-icon">✦</div>
           <div>
-            <strong>Friendly reminders</strong>
-            <p id="reminderText">Your upcoming appointments will show here. Allow browser notifications for a reminder while this page is open.</p>
-            <button id="notificationBtn" type="button">Turn on notifications</button>
+            <strong>Upcoming reminders</strong>
+            <p id="reminderText">Your next scheduled appointment will appear here. Enable browser notifications for alerts while this page is open.</p>
+            <button id="notificationBtn" type="button">Enable notifications</button>
           </div>
         </section>
       </aside>
     </div>
 
-    <div class="footer">Made with care · Palettes by Narj</div>
+    <div class="footer">Palettes by Narj · Private Beauty Atelier</div>
   </main>
 
   <script>
     (() => {
       const KEY = 'palettesByNarjAppointments';
       const slots = ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM'];
+      const serviceMeta = {
+        'Soft Glam — 45 min': { slotsNeeded: 1, minutes: 45 },
+        'Signature Makeup — 60 min': { slotsNeeded: 1, minutes: 60 },
+        'Bridal Consultation — 75 min': { slotsNeeded: 2, minutes: 75 },
+        'Full Glam — 90 min': { slotsNeeded: 2, minutes: 90 },
+        'Master Class 1-on-1 — 180 min': { slotsNeeded: 3, minutes: 180 }
+      };
       const $ = id => document.getElementById(id);
 
       const today = new Date();
@@ -385,40 +786,153 @@
         return String((Number(hh) % 12) + (ampm === 'PM' ? 12 : 0)).padStart(2, '0') + ':' + mm;
       }
 
+      function getNeededSlots(serviceName) {
+        return (serviceMeta[serviceName] && serviceMeta[serviceName].slotsNeeded) || 1;
+      }
+
+      function getDurationMinutes(serviceName) {
+        return (serviceMeta[serviceName] && serviceMeta[serviceName].minutes) || 60;
+      }
+
+      function formatIcsDate(dateObj) {
+        const pad = n => String(n).padStart(2, '0');
+        return (
+          dateObj.getFullYear() +
+          pad(dateObj.getMonth() + 1) +
+          pad(dateObj.getDate()) +
+          'T' +
+          pad(dateObj.getHours()) +
+          pad(dateObj.getMinutes()) +
+          pad(dateObj.getSeconds())
+        );
+      }
+
+      function escapeIcsText(str = '') {
+        return String(str)
+          .replace(/\\/g, '\\\\')
+          .replace(/;/g, '\\;')
+          .replace(/,/g, '\\,')
+          .replace(/\r?\n/g, '\\n');
+      }
+
+      function downloadIcs(appointment) {
+        const [year, month, day] = appointment.date.split('-').map(Number);
+        const [hour, minute] = to24(appointment.time).split(':').map(Number);
+        const start = new Date(year, month - 1, day, hour, minute, 0);
+        const duration = appointment.durationMinutes || getDurationMinutes(appointment.service);
+        const end = new Date(start.getTime() + duration * 60 * 1000);
+
+        const descriptionParts = [
+          `Client: ${appointment.client}`,
+          `Email: ${appointment.email}`
+        ];
+        if (appointment.notes) {
+          descriptionParts.push(`Notes: ${appointment.notes}`);
+        }
+
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Palettes by Narj//Booking App//EN',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
+          'BEGIN:VEVENT',
+          `UID:${appointment.id}@palettesbynarj`,
+          `DTSTAMP:${formatIcsDate(new Date())}`,
+          `DTSTART:${formatIcsDate(start)}`,
+          `DTEND:${formatIcsDate(end)}`,
+          `SUMMARY:${escapeIcsText('Palettes by Narj — ' + appointment.service)}`,
+          `DESCRIPTION:${escapeIcsText(descriptionParts.join('\n'))}`,
+          'LOCATION:Palettes by Narj Studio',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const safeService = appointment.service.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        link.href = url;
+        link.download = `palettes-by-narj-${safeService || 'appointment'}-${appointment.date}.ics`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function getBlockedIndicesForDate(date) {
+        const blocked = new Set();
+        appointments
+          .filter(a => a.date === date)
+          .forEach(a => {
+            const startIdx = slots.indexOf(a.time);
+            if (startIdx === -1) return;
+            const span = a.slotsNeeded || getNeededSlots(a.service);
+            for (let i = startIdx; i < Math.min(slots.length, startIdx + span); i++) {
+              blocked.add(i);
+            }
+          });
+        return blocked;
+      }
+
+      function canStartAt(startIdx, date, needed) {
+        if (startIdx + needed > slots.length) return false;
+        const blocked = getBlockedIndicesForDate(date);
+        for (let i = startIdx; i < startIdx + needed; i++) {
+          if (blocked.has(i)) return false;
+        }
+        return true;
+      }
+
+      function isPastSlotToday(t, date) {
+        if (date !== iso(today)) return false;
+        const [clock, ampm] = t.split(' ');
+        const [hh, mm] = clock.split(':').map(Number);
+        const h = hh % 12 + (ampm === 'PM' ? 12 : 0);
+        const check = new Date();
+        check.setHours(h, mm, 0, 0);
+        return check <= new Date();
+      }
+
       function renderSlots() {
         const date = $('date').value;
+        const service = $('service').value;
+        const needed = getNeededSlots(service);
         selectedTime = '';
         $('time').value = '';
         const box = $('slots');
+        const hint = $('slotHint');
         box.innerHTML = '';
+
+        hint.textContent = service
+          ? `Reserves ${needed} hour block${needed > 1 ? 's' : ''} for ${service}.`
+          : 'Select a service and date to see available start times.';
 
         if (!date) {
           box.innerHTML = '<div class="slot-placeholder">Select a date to see available times.</div>';
           return;
         }
 
-        const busy = appointments.filter(a => a.date === date).map(a => a.time);
-        const available = slots.filter(t => {
-          if (date !== iso(today)) return true;
-          const [clock, ampm] = t.split(' ');
-          const [hh, mm] = clock.split(':').map(Number);
-          const h = hh % 12 + (ampm === 'PM' ? 12 : 0);
-          const check = new Date();
-          check.setHours(h, mm, 0, 0);
-          return check > new Date();
-        });
-
-        if (!available.length) {
+        const openSlots = slots.filter(t => !isPastSlotToday(t, date));
+        if (!openSlots.length) {
           box.innerHTML = '<div class="slot-placeholder">No more times available today. Please choose another date.</div>';
           return;
         }
 
-        available.forEach(t => {
+        const availableCount = openSlots.filter(t => canStartAt(slots.indexOf(t), date, needed)).length;
+        if (availableCount === 0) {
+          box.innerHTML = '<div class="slot-placeholder">Not enough open time on this date for this session length.</div>';
+          return;
+        }
+
+        openSlots.forEach(t => {
+          const idx = slots.indexOf(t);
+          const isAvailable = canStartAt(idx, date, needed);
           const b = document.createElement('button');
           b.type = 'button';
           b.textContent = t;
-          b.className = 'slot' + (busy.includes(t) ? ' busy' : '');
-          b.disabled = busy.includes(t);
+          b.className = 'slot' + (!isAvailable ? ' busy' : '');
+          b.disabled = !isAvailable;
           b.setAttribute('aria-pressed', 'false');
           b.addEventListener('click', () => {
             document.querySelectorAll('.slot.selected').forEach(x => {
@@ -483,7 +997,7 @@
         list.innerHTML = '';
 
         if (!items.length) {
-          list.innerHTML = '<div class="empty">Nothing planned for this day yet.<br>Book a little time for yourself ✨</div>';
+          list.innerHTML = '<div class="empty">No appointments on this date yet.<br>Reserve a quiet moment for yourself.</div>';
           return;
         }
 
@@ -515,6 +1029,17 @@
             details.appendChild(note);
           }
 
+          const actions = document.createElement('div');
+          actions.className = 'appt-actions';
+
+          const icsBtn = document.createElement('button');
+          icsBtn.className = 'ics-btn';
+          icsBtn.type = 'button';
+          icsBtn.textContent = '+ .ics';
+          icsBtn.title = 'Download calendar invite (.ics)';
+          icsBtn.setAttribute('aria-label', `Download calendar invite for ${a.service} at ${a.time}`);
+          icsBtn.addEventListener('click', () => downloadIcs(a));
+
           const del = document.createElement('button');
           del.className = 'delete-btn';
           del.type = 'button';
@@ -530,7 +1055,8 @@
             }
           });
 
-          item.append(time, details, del);
+          actions.append(icsBtn, del);
+          item.append(time, details, actions);
           list.appendChild(item);
         });
       }
@@ -541,15 +1067,15 @@
           .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
 
         $('reminderText').textContent = upcoming
-          ? 'Next up: ' + upcoming.service + ' on ' + prettyDate(upcoming.date, { weekday: 'short', month: 'short', day: 'numeric' }) + ' at ' + upcoming.time + '. This appointment is saved in your calendar.'
-          : 'Your upcoming appointments will show here. Allow browser notifications for a reminder while this page is open.';
+          ? 'Next up: ' + upcoming.service + ' on ' + prettyDate(upcoming.date, { weekday: 'short', month: 'short', day: 'numeric' }) + ' at ' + upcoming.time + '. Saved in your calendar.'
+          : 'Your next scheduled appointment will appear here. Enable browser notifications for alerts while this page is open.';
 
         const btn = $('notificationBtn');
         btn.style.display = 'Notification' in window ? 'inline-block' : 'none';
         if ('Notification' in window && Notification.permission === 'granted') {
-          btn.textContent = 'Notifications are on';
+          btn.textContent = 'Notifications enabled';
         } else {
-          btn.textContent = 'Turn on notifications';
+          btn.textContent = 'Enable notifications';
         }
       }
 
@@ -558,6 +1084,8 @@
         renderAppointments();
         renderReminder();
       }
+
+      $('service').addEventListener('change', renderSlots);
 
       $('date').addEventListener('change', () => {
         selectedDate = $('date').value;
@@ -592,17 +1120,22 @@
 
         const date = $('date').value;
         const time = $('time').value;
+        const service = $('service').value;
+        const needed = getNeededSlots(service);
+        const startIdx = slots.indexOf(time);
 
-        if (appointments.some(a => a.date === date && a.time === time)) {
+        if (!canStartAt(startIdx, date, needed)) {
           msg.classList.add('error');
-          msg.textContent = 'That time was just booked. Please choose another.';
+          msg.textContent = 'That time slot is no longer available for this service. Please choose another.';
           renderSlots();
           return;
         }
 
         const appointment = {
           id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-          service: $('service').value,
+          service,
+          slotsNeeded: needed,
+          durationMinutes: getDurationMinutes(service),
           client: $('client').value.trim(),
           email: $('email').value.trim(),
           date,
@@ -622,14 +1155,14 @@
         scheduleReminders();
 
         msg.classList.add('success');
-        msg.textContent = 'You’re booked! Your appointment has been added to your calendar.';
+        msg.textContent = 'Confirmed — your appointment has been added to your calendar.';
 
         $('bookingForm').reset();
         $('date').value = date;
         renderSlots();
 
         if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification('Appointment booked', {
+          new Notification('Appointment confirmed', {
             body: appointment.service + ' · ' + prettyDate(date) + ' at ' + time
           });
         }
@@ -642,7 +1175,7 @@
           renderReminder();
           scheduleReminders();
           if (p === 'granted') {
-            new Notification('Reminders are on', {
+            new Notification('Reminders enabled', {
               body: 'We’ll remind you about upcoming appointments while this page is open.'
             });
           }
